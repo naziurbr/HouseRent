@@ -1,0 +1,39 @@
+<?php
+
+namespace Database\Factories;
+
+use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+
+class UserFactory extends Factory
+{
+    /**
+     * The current password being used by the factory.
+     */
+    protected static ?string $password;
+
+    public function definition(): array
+    {
+        return [
+        // REMOVED: full_name, user_name, first_phoneNumber (as they don't exist in your DB)
+        'email' => fake()->unique()->safeEmail(),
+        'password' => \Illuminate\Support\Facades\Hash::make('password'),
+        'address' => fake()->address(),
+        'picture' => 'default.png',
+        'status' => 'active',
+        'IdCard' => fake()->numerify('##########'),
+        'remember_token' => \Illuminate\Support\Str::random(10),
+    ];
+}
+
+    /**
+     * Indicate that the model's email address should be unverified.
+     */
+    public function unverified(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'email_verified_at' => null,
+        ]);
+    }
+}
